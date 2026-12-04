@@ -84,6 +84,17 @@ class NewLeagueTeamTests(unittest.TestCase):
                 site.build_season_contexts({8: {str(i) for i in range(played)}}, 'new', 'Season', 135)
             self.assertEqual('進行中' in build.call_args.args[1], ongoing)
 
+    def test_unknown_target_stays_ongoing_without_remaining_count(self):
+        with patch.dict(site.NEW_LEAGUE_GAME_TARGETS, {10: None}):
+            for played in (10, 60, 135):
+                with patch.object(site, 'build_context', return_value={}) as build:
+                    site.build_season_contexts({10: {str(i) for i in range(played)}}, 'new', 'Season', 135)
+                self.assertIn('進行中', build.call_args.args[1])
+            context = {'key': 'new-season-10', 'total_games': 10, 'rows': [{'player': 'A', 'games': '10'}]}
+            with patch.object(site, 'read_team_members', return_value={10: {'Blue': ['A']}}):
+                self.assertNotIn('team-remaining', site.team_summary_cards(context))
+            self.assertNotIn('進行中', site.display_season_label(10, 11, 135, None))
+
 
 if __name__ == '__main__':
     unittest.main()
