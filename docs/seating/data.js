@@ -35,7 +35,7 @@ window.SEATING_DATA = {
   ],
   "source_available": true,
   "source_count": 64,
-  "updated": "2026-12-30T05:09:26+09:00",
+  "updated": "2026-12-31T05:09:31+09:00",
   "records": [
     {
       "uuid": "261008-2f1bde94-01b2-44e4-950a-21bccc9931d7",
